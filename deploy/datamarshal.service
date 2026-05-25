@@ -1,0 +1,14 @@
+[Unit]
+Description=DataMarshal multi-agent service
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/datamarshal
+EnvironmentFile=/opt/datamarshal/.env
+ExecStart=/opt/datamarshal/.venv/bin/python -m datamarshal.run --mode watch
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
